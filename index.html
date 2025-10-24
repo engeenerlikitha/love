@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Love Interactive Page</title>
+<style>
+/* General Styles */
+body, html { margin:0; padding:0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(120deg, #1b0a2a, #3b0655); color:#fff; overflow-x:hidden; transition: background 1s ease; }
+.container { width:100vw; height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center; position:relative; overflow:hidden; transition: all 0.8s ease; }
+.hidden { display:none; }
+img { width:220px; height:220px; border-radius:50%; margin-bottom:20px; animation: float 3s ease-in-out infinite; border:5px solid #ff6b9f; box-shadow: 0 0 25px #ff6b9f, 0 0 50px #ffcf8f inset; }
+@keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-25px);} }
+.button { padding: 16px 32px; margin: 14px; border:none; border-radius:20px; cursor:pointer; font-weight:800; font-size:18px; background: linear-gradient(135deg,#ff6b9f,#ffcf8f); color:#111; box-shadow:0 10px 35px rgba(255,107,159,0.7); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.button:hover { transform: scale(1.2) rotate(-2deg); box-shadow:0 14px 45px rgba(255,107,159,0.9); }
+.hearts { position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; }
+.heart { position:absolute; width:40px; height:40px; background:red; clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 50% 80%, 20% 100%, 0% 35%); animation: rise 4s linear infinite; }
+@keyframes rise { 0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity:0;} 50% { opacity:1; } 100% { transform: translateY(-30vh) scale(1) rotate(360deg); opacity:0;} }
+.option-container { display:flex; flex-direction: row; justify-content: space-around; align-items: center; width:90%; flex-wrap: wrap; margin-top:20px; }
+.option { display:flex; flex-direction: column; align-items: center; margin:20px; }
+.option-img { width:200px; height:200px; border-radius:50%; margin-top:12px; animation: float 4s ease-in-out infinite; border:4px solid #ffcf8f; box-shadow: 0 0 20px #ff6b9f, 0 0 40px #ffcf8f inset; transition: transform 0.3s ease; }
+.option-img:hover { transform: scale(1.15) rotate(-3deg); }
+.message-text { font-size:22px; max-width:600px; line-height:1.6; background: rgba(255,255,255,0.1); padding:25px; border-radius:20px; box-shadow: 0 0 35px rgba(255,107,159,0.5); margin-bottom:20px; }
+.sparkle { position:absolute; width:6px; height:6px; border-radius:50%; background: linear-gradient(90deg,#fff,#ffcf8f); opacity:0; transform: scale(0.2); }
+@keyframes textGlow { 0%,100% { text-shadow: 0 0 10px #ff6b9f, 0 0 20px #ffcf8f; } 50% { text-shadow: 0 0 25px #ffcf8f, 0 0 50px #ff6b9f; }}
+h1, h2 { animation: textGlow 2s infinite alternate; }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="container" id="page1">
+  <img src="1.gif" alt="Cute Photo">
+  <h1>Hoo eg bandha</h1>
+  <div class="message-text">Nenp edhina, aramag edhya ansuthe alwa ....hu sak saku ennu edhe mundhuk thallu</div>
+  <button class="button" onclick="nextPage(2)">Next</button>
+  <div id="sparkleLayer1"></div>
+</div>
+
+<!-- Page 2 -->
+<div class="container hidden" id="page2">
+  <h2>Choose an option:</h2>
+  <div class="option-container">
+    <div class="option">
+      <button class="button" onclick="nextPage(3,'love')">Say Sorry 100 Times</button>
+      <img class="option-img" src="2.gif" alt="Say Sorry">
+    </div>
+    <div class="option">
+      <button class="button" onclick="nextPage(3,'love')">Say Love You 101 Times</button>
+      <img class="option-img" src="3.gif" alt="Say Love You">
+    </div>
+    <div class="option">
+      <button class="button" onclick="nextPage(3,'ego')">My Ego is Important Than You</button>
+      <img class="option-img" src="4.gif" alt="Ego">
+    </div>
+  </div>
+  <div id="sparkleLayer2"></div>
+</div>
+
+<!-- Page 3 -->
+<div class="container hidden" id="page3">
+  <h2 id="finalMessage"></h2>
+  <div class="hearts" id="heartsLayer"></div>
+  <div id="sparkleLayer3"></div>
+</div>
+
+<script>
+function nextPage(page, choice) {
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.add('hidden');
+  document.getElementById('page3').classList.add('hidden');
+
+  if(page === 2) {
+    document.getElementById('page2').classList.remove('hidden');
+    spawnSparkles('sparkleLayer2');
+  }
+
+  if(page === 3) {
+    document.getElementById('page3').classList.remove('hidden');
+    if(choice === 'love') {
+        // Use your own local image instead of a URL
+        document.body.style.background = 'url(5.jpg) no-repeat center center/cover';
+        document.getElementById('finalMessage').innerHTML = "Promise me that u will never take me as granted again and don't hurt me. Call me tomorrow, good night ❤️";
+        spawnHearts();
+        spawnSparkles('sparkleLayer3');
+    } else {
+        document.getElementById('finalMessage').innerHTML = "Oh really? 😤 Fine! I don't care then!";
+    }
+  }
+}
+
+
+function spawnHearts() {
+  const heartsLayer = document.getElementById('heartsLayer');
+  setInterval(()=>{
+    const h = document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*90+'vw';
+    heartsLayer.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },120);
+}
+
+function spawnSparkles(layerId) {
+  const layer = document.getElementById(layerId);
+  setInterval(()=>{
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.style.left=Math.random()*95+'vw';
+    s.style.top=Math.random()*95+'vh';
+    layer.appendChild(s);
+    s.animate([
+      {opacity:0, transform:'scale(0.2)'},
+      {opacity:1, transform:'scale(1.5)'},
+      {opacity:0, transform:'scale(0.6)'}
+    ], {duration:1200+Math.random()*1000, easing:'ease-in-out'});
+    setTimeout(()=>s.remove(),2200);
+  },150);
+}
+
+spawnSparkles('sparkleLayer1');
+</script>
+
+</body>
+</html>
